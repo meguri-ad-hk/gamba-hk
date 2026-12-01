@@ -1,0 +1,12 @@
+/* GAMBA viewport motion system v2.0 — directional rhythm */
+:root{--gm-fade:1600ms;--gm-up:1650ms;--gm-side:1800ms;--gm-x:32px;--gm-y:20px;--gm-step:120ms;--gm-ease:cubic-bezier(.22,1,.36,1)}
+[data-gm="fade"]{--gm-duration:var(--gm-fade);--gm-dx:0px;--gm-dy:0px}
+[data-gm="up"]{--gm-duration:var(--gm-up);--gm-dx:0px;--gm-dy:var(--gm-y)}
+[data-gm="right"]{--gm-duration:var(--gm-side);--gm-dx:var(--gm-x);--gm-dy:0px}
+[data-gm="left"]{--gm-duration:var(--gm-side);--gm-dx:calc(-1 * var(--gm-x));--gm-dy:0px}
+.gm-ready [data-gm]{transition:opacity var(--gm-duration) var(--gm-ease),transform var(--gm-duration) var(--gm-ease);transition-delay:calc(var(--gm-step) * var(--gm-order,0))}
+.gm-ready [data-gm]:not(.gm-seen){opacity:0;transform:translate3d(var(--gm-dx),var(--gm-dy),0)}
+.gm-ready [data-gm].gm-seen{opacity:1;transform:none}
+.gm-ready [data-gm]:focus-within{opacity:1;transform:none;transition:none}
+@media(max-width:650px){:root{--gm-fade:1500ms;--gm-up:1500ms;--gm-side:1650ms;--gm-x:16px;--gm-y:12px;--gm-step:80ms}}
+@media(prefers-reduced-motion:reduce){.gm-ready [data-gm]{opacity:1!important;transform:none!important;transition:none!important}}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Temporary preview. HTML noindex directives prevent indexing.
