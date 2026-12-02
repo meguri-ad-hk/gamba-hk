@@ -52,3 +52,15 @@
 .opening-chapter .experience-mobile .video-trigger img{clip-path:none}
 .opening-chapter .experience-mobile .play-disc{width:52px;height:52px;opacity:1;z-index:2;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 }
+
+/* Video modal: neutral focus treatment, independent of promotional CTA. */
+.video-modal .video-close {
+  -webkit-tap-highlight-color: transparent;
+}
+.video-modal .video-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.video-modal .video-close:focus:not(:focus-visible) {
+  outline: none;
+}
