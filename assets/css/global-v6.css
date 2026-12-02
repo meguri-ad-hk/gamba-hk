@@ -47,3 +47,6 @@
   line-height: 1.10;
   text-wrap: balance;
 }
+
+/* Mobile footer: contact details first, copyright last. Desktop unchanged. */
+@media(max-width:650px){.footer-bottom>.footer-contact{grid-row:1}.footer-bottom>span{grid-row:2}}

@@ -22,3 +22,11 @@ html[lang="zh-HK"] .specialist-details p,html[lang="zh-HK"] .contact-copy p{line
 html[lang="zh-HK"] .hero-bottom .hero-phrase{display:flex;flex-wrap:wrap;column-gap:.65em;row-gap:.1em;color:var(--ink)}
 html[lang="zh-HK"] .hero-phrase span{white-space:nowrap}
 html[lang="zh-HK"] .three-r h3[lang="en"]{font-family:Helvetica,Arial,sans-serif;letter-spacing:-.02em;line-height:1.22}
+
+/* TC mobile hero: preserve English brand statement; clarify Chinese hierarchy. */
+@media(max-width:650px){
+html[lang="zh-HK"] .hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.055em}
+html[lang="zh-HK"] .hero-bottom{gap:12px}
+html[lang="zh-HK"] .hero-bottom .hero-phrase{font-size:clamp(21px,5.9vw,26px);font-weight:600;letter-spacing:.045em;line-height:1.28;column-gap:.65em}
+html[lang="zh-HK"] .hero-bottom p{font-size:14px;line-height:1.75;color:var(--muted);letter-spacing:.015em}
+}
