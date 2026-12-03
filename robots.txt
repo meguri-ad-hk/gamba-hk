@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-# Temporary preview. HTML noindex directives prevent indexing.
+Sitemap: https://www.gambahk.com/sitemap.xml
