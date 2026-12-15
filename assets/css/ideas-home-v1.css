@@ -194,23 +194,26 @@ html.art-on .art-3r{justify-content:center;align-items:center;text-align:center;
 html.art-on .art-3r strong{margin:0}
 html.global-field #content > .opening-glow-field{opacity:var(--ambient-strength,1)}
 html.global-field .service-stage,html.global-field .service-panel,html.global-field .service-panel-main,html.global-field .service-stage.is-mobile-stack .service-panel{background:transparent}
-html.global-field .service-tab,html.global-field .service-stage.is-mobile-stack .service-tab{background:rgba(246,244,238,.89);color:var(--art-ink)}
-html.global-field .service-panel.is-active .service-tab,html.global-field .service-stage.is-mobile-stack .mobile-current .service-tab{background:var(--art-ink);color:var(--art-paper)}
-html.global-field .service-stage.is-mobile-stack .service-panel:not(.mobile-current) .service-tab{background:rgba(246,244,238,.89);color:var(--art-ink)}
 html.global-field .service-tab-button{color:inherit}
-html.global-field .service-panel.is-active .service-tab::before,html.global-field .service-stage.is-mobile-stack .mobile-current .service-tab::before{background:var(--art-yellow)}
-html.global-field .service-stage.is-mobile-stack .service-panel:not(.mobile-current) .service-tab::before{display:none}
 html.global-field .contact-copy::before{background:var(--art-ink)}
 html.global-field .services-intro-row::after{display:none}
 html.global-field .service-backdrop{display:none!important}
 
 
-/* POC09: transparent tabs until the existing scroll stack actually sticks. */
-html.global-field .service-stage .service-panel .service-tab{background:transparent;color:var(--art-ink);transition:background-color .18s ease,color .18s ease}
-html.global-field .service-stage .service-panel .service-tab::before{display:none}
-html.global-field .service-stage .service-panel.is-stuck-current .service-tab{background:var(--art-ink);color:var(--art-paper)}
+/* Service state system v1.1: one source of truth for pinned vs flowing tabs.
+   Specificity deliberately exceeds legacy mobile-current and art-on selectors. */
+html.global-field .service-stage .service-panel:not(.is-stuck-current) .service-tab{background:transparent;color:var(--art-ink);transition:none}
+html.global-field .service-stage .service-panel:not(.is-stuck-current) .service-tab::before{display:none}
+html.global-field .service-stage .service-panel.is-stuck-current .service-tab{background:var(--art-ink);color:var(--art-paper);transition:none}
 html.global-field .service-stage .service-panel.is-stuck-current .service-tab::before{display:block;background:var(--art-yellow)}
-html.global-field .service-stage .service-tab-button{color:inherit}
+html.global-field .service-stage .service-panel .service-tab-button{color:inherit}
+@media(max-width:650px){
+ /* Mobile cards remain in normal flow. Only their headers stick within each card.
+    Native push-off removes height-dependent overlap and reverse-scroll gaps. */
+ html.global-field .service-stage.is-mobile-stack .service-panel{position:relative;top:auto;z-index:auto;overflow:visible}
+ html.global-field .service-stage.is-mobile-stack .service-tab{position:sticky;top:var(--service-header-offset,var(--header));z-index:2}
+ html.global-field .service-stage.is-mobile-stack .service-panel-main{position:relative;z-index:0}
+}
 /* Remove only artificial external padding. Preserve each artwork's native ratio. */
 html.global-field .service-photo.smart-cropped{aspect-ratio:var(--crop-ratio);background:transparent;min-height:0;align-self:center;justify-self:end}
 html.global-field .service-photo.smart-cropped img{object-fit:contain;width:100%;height:100%;min-height:0;display:block}
@@ -229,12 +232,13 @@ html.global-field .service-copy{gap:clamp(14px,1.8vw,25px);min-width:0}
 html.global-field .service-message{width:100%}
 html.global-field .service-copy .editorial-statement{font-size:clamp(28px,3vw,44px);line-height:1.13;font-weight:400;letter-spacing:-.025em;color:var(--art-ink);max-width:100%;margin:0;text-wrap:balance;overflow-wrap:normal;word-break:normal}
 html.global-field .editorial-statement>span{display:block;text-wrap:balance}
-html.global-field .service-copy .editorial-scope{font-size:15px;line-height:1.55;letter-spacing:0;font-weight:400;color:var(--art-ink);max-width:100%;margin:0;display:flex;flex-wrap:wrap;column-gap:8px;row-gap:2px;align-items:baseline}
-html.global-field .editorial-scope>span{white-space:nowrap;display:inline-block}
-html.global-field .editorial-scope>span+span::before{content:'·';margin-right:8px}
+html.global-field .service-copy .editorial-scope{font-size:15px;line-height:1.55;letter-spacing:0;font-weight:400;color:var(--art-ink);max-width:100%;margin:0;display:flex;flex-wrap:wrap;column-gap:18px;row-gap:3px;align-items:baseline}
+html.global-field .editorial-scope>span{white-space:nowrap;display:inline-block;position:relative;max-width:100%;flex:none}
+html.global-field .editorial-scope>span.scope-oversize{white-space:normal;text-wrap:balance;overflow-wrap:normal}
+html.global-field .editorial-scope>span.scope-join::before{content:'·';position:absolute;right:100%;width:18px;text-align:center;pointer-events:none}
 html.global-field[lang="zh-HK"] .service-copy .editorial-statement{font-size:clamp(26px,2.7vw,40px);line-height:1.35;letter-spacing:.035em;text-wrap:balance;line-break:strict}
 html.global-field[lang="zh-HK"] .service-copy .editorial-scope{font-size:15px;letter-spacing:.025em}
-html.global-field[lang="zh-HK"] .editorial-scope>span+span::before{content:'・';margin-right:4px}
+html.global-field[lang="zh-HK"] .editorial-scope>span.scope-join::before{content:'・'}
 html.global-field .service-copy .editorial-cta{display:flex;width:100%;max-width:460px;min-height:48px;--cta-height:44px;gap:12px;justify-content:space-between;padding:0 0 9px;border-bottom:1px solid var(--art-ink);color:var(--art-ink);white-space:normal;align-items:center;font-size:16px;font-weight:600;line-height:1.35}
 html.global-field .service-copy .editorial-cta .cta-label{display:block;height:auto;padding:0;border-radius:0;background:transparent;color:var(--art-ink);flex:1;min-width:0;text-wrap:pretty;text-align:left}
 html.global-field .service-copy .editorial-cta .service-cta-editorial{display:inline}
