@@ -1,0 +1,45 @@
+
+/* Ideas Taking Shape — sitewide motion field, typography and transparent surfaces. */
+html.art-on{--art-paper:#f6f4ee;--art-ink:#191a18;--art-yellow:#ffcc23;--art-rule:rgba(25,26,24,.23)}
+html.global-field #content{position:relative;isolation:isolate;background:var(--art-paper)}
+html.global-field #content>.opening-glow-field{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:var(--ambient-strength,.68)}
+.opening-glow-field .hero-glow{z-index:auto}
+.opening-glow-field .hero-glow-a{transform:translate3d(35vw,4vh,0)}
+.opening-glow-field .hero-glow-b{transform:translate3d(-9vw,40vh,0)}
+html.global-field .site-footer{position:relative;z-index:1;background:#191a18}
+html.global-field .site-header:not(.menu-is-open){background:rgba(246,244,238,.97);color:var(--art-ink)}
+html.global-field .site-header.is-transparent:not(.menu-is-open){background:transparent}
+html.global-field :is(.contact,.detail-hero,.detail-deliver,.detail-specialist,.detail-explore){background:transparent}
+html.global-field .contact-copy::before{content:'';display:block;width:40px;height:7px;background:var(--art-ink);margin-bottom:20px}
+html.global-field .contact-copy h2{font-size:clamp(39px,5.8vw,82px);letter-spacing:-.025em;line-height:1.08;font-weight:400;text-wrap:balance}
+html.global-field[lang="en-HK"] .contact-copy h2.contact-two-line{font-size:clamp(32px,4.4vw,65px);line-height:1.04;max-width:none;text-wrap:normal}
+.contact-copy h2 .contact-line{display:block;white-space:nowrap}
+html.global-field[lang="zh-HK"] .contact-copy h2{font-size:clamp(36px,5vw,67px);font-weight:600;letter-spacing:.035em;line-height:1.24}
+html.global-field .service-detail :is(.detail-heading,.detail-hero h1){font-size:clamp(39px,5.2vw,74px);font-weight:400;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
+html.global-field .service-detail .detail-hero h1{font-size:clamp(40px,4.6vw,68px)}
+html.global-field .service-detail :is(.deliver-grid h3,.specialist-details h3,.explore-list a){letter-spacing:-.02em;text-wrap:balance;line-height:1.25}
+html.global-field .service-detail :is(.detail-hero p,.deliver-grid p,.specialist-details p){letter-spacing:0;text-wrap:pretty;overflow-wrap:normal;word-break:normal;hyphens:none;color:var(--art-ink);line-height:1.55}
+html.global-field[lang="zh-HK"] .service-detail :is(.detail-heading,.detail-hero h1){letter-spacing:.035em;line-height:1.24;font-weight:600}
+html.global-field[lang="zh-HK"] .service-detail :is(.deliver-grid h3,.specialist-details h3,.explore-list a){letter-spacing:.025em;line-height:1.4;line-break:strict}
+html.global-field[lang="zh-HK"] .service-detail :is(.detail-hero p,.deliver-grid p,.specialist-details p){letter-spacing:.025em;line-height:1.75;line-break:strict}
+html.global-field .service-detail :is(.detail-deliver,.detail-specialist,.detail-explore,.contact){border-top:1px solid var(--art-rule)}
+html.global-field .service-detail :is(.deliver-grid article,.explore-list,.explore-list a){border-color:var(--art-rule)}
+html.global-field .service-detail .detail-hero .service-photo.smart-cropped{aspect-ratio:var(--crop-ratio);background:transparent;min-height:0}
+html.global-field .service-detail .detail-hero .service-photo.smart-cropped img{width:100%;height:auto;object-fit:contain;display:block}
+/* Editorial navigation retains existing links and arrow interaction, no yellow-on-yellow hover panel. */
+html.global-field .service-detail .explore-list a:is(:hover,:focus-visible){background:transparent;padding-inline:0;color:var(--art-ink)}
+html.global-field .service-detail .explore-list a svg{box-sizing:border-box;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--art-ink);color:white;transform:none;transition:background .3s,color .3s,transform .3s}
+html.global-field .service-detail .explore-list a:is(:hover,:focus-visible) svg{background:var(--art-yellow);color:var(--art-ink);transform:rotate(45deg)}
+@media(max-width:650px){html.global-field .site-header:not(.menu-is-open){background:rgba(246,244,238,.97)}html.global-field .site-header.is-transparent:not(.menu-is-open){background:transparent}html.global-field .service-detail :is(.detail-heading,.detail-hero h1){font-size:clamp(32px,9vw,46px)}html.global-field[lang="en-HK"] .contact-copy h2.contact-two-line{font-size:clamp(32px,10vw,50px)}html.global-field .service-detail .explore-list a svg{width:40px;height:40px;padding:10px}}
+
+/* Shared transparent surfaces; controls remain visibly distinct from the moving canvas. */
+html.global-field :is(.specialist-card,.enquiry){background:transparent;box-shadow:none;border:1px solid var(--art-rule)}
+html.global-field .field-grid :is(input,textarea,select){border-color:#66665e}
+html.global-field .field-grid :is(input,textarea,select):focus{outline:2px solid var(--art-ink);outline-offset:2px}
+html.global-field .specialist-details p{color:var(--art-ink)}
+html.global-field .submit-button{border:1px solid var(--art-ink);background:var(--art-ink);color:#fff}
+html.global-field .submit-button:is(:hover,:focus-visible){background:var(--art-yellow);color:var(--art-ink)}
+html.global-field .contact-copy h2{color:var(--art-ink)}
+
+/* Shared specialist logo policy: approved transparent PNG, preserve native proportions. */
+html.global-field .specialist-logo img{object-fit:contain;object-position:left center;flex-shrink:0}
