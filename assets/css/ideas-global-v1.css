@@ -7,7 +7,7 @@ html.global-field #content>.opening-glow-field{position:fixed;inset:0;z-index:-1
 .opening-glow-field .hero-glow-a{transform:translate3d(35vw,4vh,0)}
 .opening-glow-field .hero-glow-b{transform:translate3d(-9vw,40vh,0)}
 html.global-field .site-footer{position:relative;z-index:1;background:#191a18}
-html.global-field .site-header:not(.menu-is-open){background:rgba(246,244,238,.97);color:var(--art-ink)}
+html.global-field .site-header:not(.menu-is-open){background:rgba(246,244,238,.76);color:var(--art-ink)}
 html.global-field .site-header.is-transparent:not(.menu-is-open){background:transparent}
 html.global-field :is(.contact,.detail-hero,.detail-deliver,.detail-specialist,.detail-explore){background:transparent}
 html.global-field .contact-copy::before{content:'';display:block;width:40px;height:7px;background:var(--art-ink);margin-bottom:20px}
@@ -30,7 +30,7 @@ html.global-field .service-detail .detail-hero .service-photo.smart-cropped img{
 html.global-field .service-detail .explore-list a:is(:hover,:focus-visible){background:transparent;padding-inline:0;color:var(--art-ink)}
 html.global-field .service-detail .explore-list a svg{box-sizing:border-box;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--art-ink);color:white;transform:none;transition:background .3s,color .3s,transform .3s}
 html.global-field .service-detail .explore-list a:is(:hover,:focus-visible) svg{background:var(--art-yellow);color:var(--art-ink);transform:rotate(45deg)}
-@media(max-width:650px){html.global-field .site-header:not(.menu-is-open){background:rgba(246,244,238,.97)}html.global-field .site-header.is-transparent:not(.menu-is-open){background:transparent}html.global-field .service-detail :is(.detail-heading,.detail-hero h1){font-size:clamp(32px,9vw,46px)}html.global-field[lang="en-HK"] .contact-copy h2.contact-two-line{font-size:clamp(32px,10vw,50px)}html.global-field .service-detail .explore-list a svg{width:40px;height:40px;padding:10px}}
+@media(max-width:650px){html.global-field .site-header:not(.menu-is-open){background:rgba(246,244,238,.76)}html.global-field .site-header.is-transparent:not(.menu-is-open){background:transparent}html.global-field .service-detail :is(.detail-heading,.detail-hero h1){font-size:clamp(32px,9vw,46px)}html.global-field[lang="en-HK"] .contact-copy h2.contact-two-line{font-size:clamp(32px,10vw,50px)}html.global-field .service-detail .explore-list a svg{width:40px;height:40px;padding:10px}}
 
 /* Shared transparent surfaces; controls remain visibly distinct from the moving canvas. */
 html.global-field :is(.specialist-card,.enquiry){background:transparent;box-shadow:none;border:1px solid var(--art-rule)}
