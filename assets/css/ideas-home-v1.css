@@ -33,7 +33,7 @@ html.art-on{--art-paper:#f6f4ee;--art-ink:#191a18;--art-yellow:#ffcc23;--art-rul
 .art-on .metric-number{font-size:clamp(68px,8vw,115px);font-weight:400;letter-spacing:-.09em}
 .art-on .metric-plus{font-size:clamp(27px,3vw,43px);transform:translate(7px,0)}
 .art-on .metric>span{background:none;padding:0 0 2px;text-align:right;font-size:12px;letter-spacing:.07em;color:var(--art-ink)}
-.art-on .clients{padding-top:28px}.art-on .clients-head h3{font-size:12px;font-weight:600;letter-spacing:.10em;text-transform:uppercase}
+.art-on .clients{padding-top:clamp(40px,4vw,64px)}.art-on .clients-head h3{font-size:12px;font-weight:600;letter-spacing:.10em;text-transform:uppercase}
 /* Services retain all kinetic dimensions. The frame and rail are graphic, not a new layout. */
 .art-on .services-intro,.art-on .stack-zone{background:var(--art-ink)}
 .art-on .services-intro{padding-bottom:26px;color:var(--art-paper)}
@@ -311,3 +311,56 @@ html.global-field .contact-copy h2{color:var(--art-ink)}
  .video-modal video{aspect-ratio:16/9;object-fit:contain}
 }
 @media(prefers-reduced-motion:reduce){.experience-sticky .featured-caption{position:relative;left:auto;bottom:auto;padding:20px var(--gutter);width:100%}}
+
+
+/* Motion Identity v1.7: restrained opening and pure kinetic typography. */
+.motion-opening-logo{position:fixed;z-index:130;pointer-events:none;object-fit:contain;transform-origin:50% 50%}
+html.motion-intro .site-header .brand img{visibility:hidden}
+html.motion-intro .site-header .menu-toggle{opacity:0}
+html.motion-intro .site-header.menu-is-open .menu-toggle{opacity:1}
+/* No separate 3R badge, navigation, timing indicator or playback control. */
+html.art-on .philosophy-principles.kinetic-3r{display:block;min-width:0;align-self:center}
+.kinetic-3r .art-3r{display:none!important}
+.kinetic-3r:not(.r-static) .three-r{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}
+.kinetic-3r.r-static .r-module{display:none}
+.r-stage{display:grid;grid-template-columns:minmax(0,1fr);position:relative;min-width:0;isolation:isolate}
+.r-slide{grid-area:1/1;min-width:0;visibility:hidden;pointer-events:none}
+.r-slide.is-current{visibility:visible;pointer-events:auto}
+.r-word-mask{overflow:hidden;padding-block:.035em .16em}
+.r-word{display:block;white-space:nowrap;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(40px,5.65vw,85px);line-height:1.08;letter-spacing:-.035em;color:var(--art-ink)}
+.r-description{font-size:clamp(15px,1.45vw,19px);line-height:1.5;max-width:36ch;margin-top:7px}
+html[lang=zh-HK] .r-description{letter-spacing:.03em;line-height:1.7;font-size:clamp(15px,1.5vw,20px)}
+html.art-on .philosophy-composition:has(.kinetic-3r){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch;gap:clamp(24px,4vw,55px)}
+html.art-on .philosophy-composition:has(.kinetic-3r) .philosophy-metrics{align-content:center}
+@media(min-width:901px){
+ html.art-on .approach{padding-block:clamp(56px,6vw,90px) 58px}
+ html.art-on .philosophy-composition:has(.kinetic-3r){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:36px;padding-bottom:36px}
+ html.art-on .philosophy-composition:has(.kinetic-3r) .philosophy-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);padding-left:clamp(22px,3vw,42px);align-content:center}
+ html.art-on .philosophy-composition:has(.kinetic-3r) .metric{flex-direction:column;align-items:flex-start;justify-content:center;border:0;padding:0;gap:10px}
+ html.art-on .philosophy-composition:has(.kinetic-3r) .metric-number{font-size:clamp(48px,5.1vw,84px)}
+ html.art-on .philosophy-composition:has(.kinetic-3r) .metric-plus{font-size:clamp(19px,2vw,32px)}
+ html.art-on .philosophy-composition:has(.kinetic-3r) .metric>span{text-align:left}
+ .r-word{font-size:clamp(40px,5.3vw,85px)}
+ .r-description{max-width:44ch}
+}
+@media(max-width:900px) and (min-width:651px){.r-word{font-size:clamp(42px,6.3vw,61px)}}
+@media(max-width:650px){
+ html.art-on .philosophy-composition:has(.kinetic-3r){grid-template-columns:1fr;gap:22px;margin-top:24px}
+ .r-word{font-size:clamp(38px,11.6vw,58px);letter-spacing:-.035em}
+ .r-description{margin-top:6px;max-width:100%;font-size:15px}
+}
+
+/* GAMBA viewport motion system v2.0 — directional rhythm */
+
+/* GAMBA Motion Identity — v1.7 homepage reveal. */
+:root{--gm-fade:1000ms;--gm-up:1050ms;--gm-y:18px;--gm-step:95ms;--gm-ease:cubic-bezier(.22,1,.36,1)}
+[data-gm=fade]{--gm-duration:var(--gm-fade);--gm-dx:0px;--gm-dy:0px}
+[data-gm=up]{--gm-duration:var(--gm-up);--gm-dx:0px;--gm-dy:var(--gm-y)}
+.gm-ready [data-gm]{transition:opacity var(--gm-duration) var(--gm-ease),transform var(--gm-duration) var(--gm-ease);transition-delay:calc(var(--gm-step) * var(--gm-order,0))}
+.gm-ready [data-gm]:not(.gm-seen){opacity:0;transform:translate3d(var(--gm-dx),var(--gm-dy),0)}
+.gm-ready [data-gm].gm-seen,.gm-ready [data-gm]:focus-within{opacity:1;transform:none}
+.gm-ready [data-gm]:focus-within{transition:none}
+@media(max-width:650px){:root{--gm-fade:850ms;--gm-up:900ms;--gm-y:12px;--gm-step:70ms}}
+@media(prefers-reduced-motion:reduce){.gm-ready [data-gm]{opacity:1!important;transform:none!important;transition:none!important}}
+
+

@@ -43,3 +43,8 @@ html.global-field .contact-copy h2{color:var(--art-ink)}
 
 /* Shared specialist logo policy: approved transparent PNG, preserve native proportions. */
 html.global-field .specialist-logo img{object-fit:contain;object-position:left center;flex-shrink:0}
+
+/* v1.7 shared ambient field sizing */
+html.global-field .hero-glow-a{width:min(49.68vw,756px)}
+html.global-field .hero-glow-b{width:min(41.04vw,525.6px)}
+@media(max-width:650px){html.global-field .hero-glow-a{width:72vw}html.global-field .hero-glow-b{width:79.2vw}}
